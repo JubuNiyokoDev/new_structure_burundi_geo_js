@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sélection Administrative Burundi</title>
+    <style>
+        :root {
+            --primary-red: #dc143c;
+            --primary-green: #00a651;
+            --primary-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --bg-dark: #1a1a1a;
+            --text-light: #333;
+            --text-dark: #e0e0e0;
+            --card-light: #ffffff;
+            --card-dark: #2d2d2d;
+            --border-light: #e0e0e0;
+            --border-dark: #404040;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-green) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #2d1b1b 0%, #1b2d1b 100%);
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        body.dark .container {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .theme-toggle,
+        .lang-select {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            background: var(--primary-green);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover,
+        .lang-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        body.dark label {
+            color: var(--text-dark);
+        }
+
+        select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            background: var(--card-light);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        body.dark select {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+            color: var(--text-dark);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.1);
+            transform: translateY(-2px);
+        }
+
+        select:hover {
+            border-color: var(--primary-green);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .show {
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #message {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-green), #00c965);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            animation: messageSlide 0.5s ease-out;
+            box-shadow: 0 10px 25px rgba(0, 166, 81, 0.3);
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .reset-btn:hover {
+            background: #b91c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .flag {
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(45deg, var(--primary-red) 25%, transparent 25%, transparent 75%, var(--primary-red) 75%),
+                linear-gradient(-45deg, var(--primary-red) 25%, transparent 25%, transparent 75%, var(--primary-red) 75%),
+                linear-gradient(45deg, transparent 25%, var(--primary-green) 25%, var(--primary-green) 75%, transparent 75%),
+                linear-gradient(-45deg, transparent 25%, var(--primary-green) 25%, var(--primary-green) 75%, transparent 75%);
+            background-size: 15px 10px, 15px 10px, 15px 10px, 15px 10px;
+            background-position: 0 0, 15px 0, 0 10px, 15px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-right: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .flag::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px var(--primary-red);
+        }
+
+        .flag::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-red);
+            font-size: 6px;
+            text-shadow: 0 0 1px white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="flag"></span><span id="title">Sélection Administrative Burundi</span></h1>
+        </div>
+
+        <div class="controls">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Mode Sombre</button>
+            <select class="lang-select" id="langSelect" onchange="changeLanguage()">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="sw">🇰🇪 Kiswahili</option>
+                <option value="rn">🇧🇮 Kirundi</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="pt">🇵🇹 Português</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="zh">🇨🇳 中文</option>
+                <option value="hi">🇮🇳 हिंदी</option>
+                <option value="ru">🇷🇺 Русский</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="province" id="provinceLabel">Province :</label>
+            <select id="province">
+                <option value="">Sélectionnez une province</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="commune" id="communeLabel" style="display: none;">Commune :</label>
+            <select id="commune" class="hidden">
+                <option value="">Sélectionnez une commune</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="colline" id="collineLabel" style="display: none;">Colline :</label>
+            <select id="colline" class="hidden">
+                <option value="">Sélectionnez une colline</option>
+            </select>
+        </div>
+
+        <div id="message"></div>
+        <button class="reset-btn" id="resetBtn" onclick="resetAll()">Recommencer</button>
+    </div>
+
+    <script>
+        let data = null;
+        let currentLang = 'fr';
+        let currentSelection = null;
+
+        const translations = {
+            fr: {
+                title: 'Sélection Administrative Burundi',
+                province: 'Province :',
+                commune: 'Commune :',
+                colline: 'Colline :',
+                selectProvince: 'Sélectionnez une province',
+                selectCommune: 'Sélectionnez une commune',
+                selectColline: 'Sélectionnez une colline',
+                selected: 'Vous avez sélectionné',
+                reset: 'Recommencer',
+                darkMode: '🌙 Mode Sombre',
+                lightMode: '☀️ Mode Clair'
+            },
+            en: {
+                title: 'Burundi Administrative Selection',
+                province: 'Province:',
+                commune: 'Commune:',
+                colline: 'Hill:',
+                selectProvince: 'Select a province',
+                selectCommune: 'Select a commune',
+                selectColline: 'Select a hill',
+                selected: 'You have selected',
+                reset: 'Start Over',
+                darkMode: '🌙 Dark Mode',
+                lightMode: '☀️ Light Mode'
+            },
+            sw: {
+                title: 'Uchaguzi wa Utawala Burundi',
+                province: 'Mkoa:',
+                commune: 'Komyuni:',
+                colline: 'Kilima:',
+                selectProvince: 'Chagua mkoa',
+                selectCommune: 'Chagua komyuni',
+                selectColline: 'Chagua kilima',
+                selected: 'Umechagua',
+                reset: 'Anza Upya',
+                darkMode: '🌙 Hali ya Giza',
+                lightMode: '☀️ Hali ya Mwanga'
+            },
+            rn: {
+                title: 'Guhitamo Ubuyobozi Uburundi',
+                province: 'Intara:',
+                commune: 'Komini:',
+                colline: 'Umusozi:',
+                selectProvince: 'Hitamo intara',
+                selectCommune: 'Hitamo komini',
+                selectColline: 'Hitamo umusozi',
+                selected: 'Wahisemo',
+                reset: 'Tangura',
+                darkMode: '🌙 Buryo bwijima',
+                lightMode: '☀️ Buryo bwumucyo'
+            },
+            es: {
+                title: 'Selección Administrativa Burundi',
+                province: 'Provincia:',
+                commune: 'Comuna:',
+                colline: 'Colina:',
+                selectProvince: 'Selecciona una provincia',
+                selectCommune: 'Selecciona una comuna',
+                selectColline: 'Selecciona una colina',
+                selected: 'Has seleccionado',
+                reset: 'Reiniciar',
+                darkMode: '🌙 Modo Oscuro',
+                lightMode: '☀️ Modo Claro'
+            },
+            pt: {
+                title: 'Seleção Administrativa Burundi',
+                province: 'Província:',
+                commune: 'Comuna:',
+                colline: 'Colina:',
+                selectProvince: 'Selecione uma província',
+                selectCommune: 'Selecione uma comuna',
+                selectColline: 'Selecione uma colina',
+                selected: 'Você selecionou',
+                reset: 'Recomeçar',
+                darkMode: '🌙 Modo Escuro',
+                lightMode: '☀️ Modo Claro'
+            },
+            ar: {
+                title: 'الاختيار الإداري بوروندي',
+                province: 'المقاطعة:',
+                commune: 'البلدية:',
+                colline: 'التل:',
+                selectProvince: 'اختر مقاطعة',
+                selectCommune: 'اختر بلدية',
+                selectColline: 'اختر تل',
+                selected: 'لقد اخترت',
+                reset: 'إعادة البدء',
+                darkMode: '🌙 الوضع المظلم',
+                lightMode: '☀️ الوضع المضيء'
+            },
+            zh: {
+                title: '布隆迪行政选择',
+                province: '省份：',
+                commune: '公社：',
+                colline: '山丘：',
+                selectProvince: '选择省份',
+                selectCommune: '选择公社',
+                selectColline: '选择山丘',
+                selected: '您已选择',
+                reset: '重新开始',
+                darkMode: '🌙 深色模式',
+                lightMode: '☀️ 浅色模式'
+            },
+            hi: {
+                title: 'बुरुंडी प्रशासनिक चयन',
+                province: 'प्रांत:',
+                commune: 'कम्यून:',
+                colline: 'पहाड़ी:',
+                selectProvince: 'एक प्रांत चुनें',
+                selectCommune: 'एक कम्यून चुनें',
+                selectColline: 'एक पहाड़ी चुनें',
+                selected: 'आपने चुना है',
+                reset: 'फिर से शुरू करें',
+                darkMode: '🌙 डार्क मोड',
+                lightMode: '☀️ लाइट मोड'
+            },
+            ru: {
+                title: 'Административный выбор Бурунди',
+                province: 'Провинция:',
+                commune: 'Коммуна:',
+                colline: 'Холм:',
+                selectProvince: 'Выберите провинцию',
+                selectCommune: 'Выберите коммуну',
+                selectColline: 'Выберите холм',
+                selected: 'Вы выбрали',
+                reset: 'Начать заново',
+                darkMode: '🌙 Темный режим',
+                lightMode: '☀️ Светлый режим'
+            }
+        };
+
+        // Charger les données JSON
+        fetch('data.json')
+            .then(res => res.json())
+            .then(json => {
+                data = json;
+                populateProvinces();
+            })
+            .catch(err => console.error('Erreur chargement JSON:', err));
+
+        // Éléments DOM
+        const provinceSelect = document.getElementById('province');
+        const communeSelect = document.getElementById('commune');
+        const collineSelect = document.getElementById('colline');
+        const messageDiv = document.getElementById('message');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function populateProvinces() {
+            if (!data) return;
+            provinceSelect.innerHTML = `<option value="">${translations[currentLang].selectProvince}</option>`;
+            data.provinces.forEach(province => {
+                const option = document.createElement('option');
+                option.value = province.name;
+                option.textContent = province.name;
+                provinceSelect.appendChild(option);
+            });
+        }
+
+        function populateCommunes(provinceName) {
+            const province = data.provinces.find(p => p.name === provinceName);
+            if (province) {
+                communeSelect.innerHTML = `<option value="">${translations[currentLang].selectCommune}</option>`;
+                province.communes.forEach(commune => {
+                    const option = document.createElement('option');
+                    option.value = commune.name;
+                    option.textContent = commune.name;
+                    communeSelect.appendChild(option);
+                });
+                communeSelect.classList.remove('hidden');
+                communeSelect.classList.add('show');
+                document.getElementById('communeLabel').style.display = 'block';
+                collineSelect.classList.add('hidden');
+                document.getElementById('collineLabel').style.display = 'none';
+                messageDiv.style.display = 'none';
+                resetBtn.style.display = 'none';
+            }
+        }
+
+        function populateCollines(communeName, provinceName) {
+            const province = data.provinces.find(p => p.name === provinceName);
+            if (province) {
+                const commune = province.communes.find(c => c.name === communeName);
+                if (commune) {
+                    collineSelect.innerHTML = `<option value="">${translations[currentLang].selectColline}</option>`;
+                    commune.collines.forEach(colline => {
+                        const option = document.createElement('option');
+                        option.value = colline;
+                        option.textContent = colline;
+                        collineSelect.appendChild(option);
+                    });
+                    collineSelect.classList.remove('hidden');
+                    collineSelect.classList.add('show');
+                    document.getElementById('collineLabel').style.display = 'block';
+                }
+            }
+        }
+
+        function resetAll() {
+            provinceSelect.value = '';
+            communeSelect.value = '';
+            collineSelect.value = '';
+            communeSelect.classList.add('hidden');
+            collineSelect.classList.add('hidden');
+            document.getElementById('communeLabel').style.display = 'none';
+            document.getElementById('collineLabel').style.display = 'none';
+            messageDiv.style.display = 'none';
+            resetBtn.style.display = 'none';
+            currentSelection = null;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('themeBtn').textContent = isDark ? translations[currentLang].lightMode : translations[currentLang].darkMode;
+        }
+
+        function changeLanguage() {
+            currentLang = document.getElementById('langSelect').value;
+            
+            // Met à jour tous les textes
+            document.getElementById('title').textContent = translations[currentLang].title;
+            document.getElementById('provinceLabel').textContent = translations[currentLang].province;
+            document.getElementById('communeLabel').textContent = translations[currentLang].commune;
+            document.getElementById('collineLabel').textContent = translations[currentLang].colline;
+            document.getElementById('resetBtn').textContent = translations[currentLang].reset;
+            
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('themeBtn').textContent = isDark ? translations[currentLang].lightMode : translations[currentLang].darkMode;
+            
+            // Met à jour les options des selects
+            provinceSelect.options[0].textContent = translations[currentLang].selectProvince;
+            communeSelect.options[0].textContent = translations[currentLang].selectCommune;
+            collineSelect.options[0].textContent = translations[currentLang].selectColline;
+            
+            // Met à jour le message s'il est affiché
+            if (messageDiv.style.display === 'block' && currentSelection) {
+                messageDiv.textContent = `${translations[currentLang].selected}: ${currentSelection.provinceName} - ${currentSelection.communeName} - ${currentSelection.collineName}`;
+            }
+        }
+
+        // Événements
+        provinceSelect.addEventListener('change', (e) => {
+            const provinceName = e.target.value;
+            if (provinceName) {
+                populateCommunes(provinceName);
+            } else {
+                communeSelect.classList.add('hidden');
+                collineSelect.classList.add('hidden');
+                document.getElementById('communeLabel').style.display = 'none';
+                document.getElementById('collineLabel').style.display = 'none';
+                messageDiv.style.display = 'none';
+                resetBtn.style.display = 'none';
+            }
+        });
+
+        communeSelect.addEventListener('change', (e) => {
+            const communeName = e.target.value;
+            const provinceName = provinceSelect.value;
+            if (communeName && provinceName) {
+                populateCollines(communeName, provinceName);
+            } else {
+                collineSelect.classList.add('hidden');
+                document.getElementById('collineLabel').style.display = 'none';
+                messageDiv.style.display = 'none';
+                resetBtn.style.display = 'none';
+            }
+        });
+
+        collineSelect.addEventListener('change', (e) => {
+            const collineName = e.target.value;
+            const communeName = communeSelect.value;
+            const provinceName = provinceSelect.value;
+            if (collineName && communeName && provinceName) {
+                currentSelection = { provinceName, communeName, collineName };
+                const message = `${translations[currentLang].selected}: ${provinceName} - ${communeName} - ${collineName}`;
+                messageDiv.textContent = message;
+                messageDiv.style.display = 'block';
+                resetBtn.style.display = 'block';
+
+                // Reset all selections after showing message
+                setTimeout(() => {
+                    provinceSelect.value = '';
+                    communeSelect.classList.add('hidden');
+                    collineSelect.classList.add('hidden');
+                    document.getElementById('communeLabel').style.display = 'none';
+                    document.getElementById('collineLabel').style.display = 'none';
+                }, 100);
+            }
+        });
+    </script>
+</body>
+
+</html>
